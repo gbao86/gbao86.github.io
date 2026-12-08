@@ -1,0 +1,85 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+  .hero-visual { order: -1; }
+  .hero-desc { max-width: 100%; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .exp-edu-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .proficiency-bar { grid-template-columns: 1fr; }
+  .skills-layout { grid-template-columns: 1fr; }
+  .project-card.featured { grid-template-columns: 1fr; }
+  .project-card.featured .project-thumb {
+    aspect-ratio: 16 / 9.5;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 768px) {
+  section { padding: 76px 0; }
+
+  nav ul { display: none; }
+  nav ul.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 11, 0.96);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    z-index: 1001;
+  }
+  nav ul.open a {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    padding: 10px 22px;
+  }
+  .nav-cta { margin-left: 0; margin-top: 8px; }
+
+  .hamburger { display: flex; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  #hero {
+    padding: 104px 0 64px;
+    text-align: center;
+  }
+  .hero-role { justify-content: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .float-chip { display: none; }
+  .profile-frame { width: 290px; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.featured { grid-column: 1; }
+  .project-card.featured .project-body { padding: 26px; }
+
+  .contact-box { padding: 40px 22px; }
+  .footer-inner { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .certs-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 12px; }
+  .btn { padding: 11px 20px; font-size: 0.88rem; }
+  .project-body { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float-chip, .status-dot { animation: none; }
+}
